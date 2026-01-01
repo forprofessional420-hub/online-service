@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    
+    <title>Login - bazarbariservice</title>
+    <link rel="shortcut icon" href="assets/images/logo.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00d4ff;
+            --neon-magenta: #e91e63;
+            --neon-green: #00e676;
+            --bg-void: #0a0a0a;
+            --bg-panel: rgba(18, 18, 18, 0.95);
+            --bg-input: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #757575;
+            --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.4);
+            --glow-green: 0 0 20px rgba(0, 230, 118, 0.4);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-neon: 1px solid rgba(0, 212, 255, 0.3);
+            --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        .cyber-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        .neural-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -9;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.3;
+            animation: grid-fade 8s ease-in-out infinite alternate;
+        }
+        @keyframes grid-fade {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.4; }
+        }
+        .data-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -8;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            box-shadow: var(--glow-cyan);
+            animation: particle-float 20s infinite linear;
+        }
+        @keyframes particle-float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) translateX(50px); opacity: 0; }
+        }
+        .hologram-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -7;
+            background: repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0, 212, 255, 0.02) 4px, rgba(0, 212, 255, 0.02) 8px);
+            animation: scan-lines 0.2s linear infinite;
+        }
+        @keyframes scan-lines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(8px); }
+        }
+        
+        .neural-interface {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+        .quantum-panel {
+            background: var(--bg-panel);
+            border: var(--border-neon);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-elevated);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-smooth);
+        }
+        .quantum-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+        }
+        .quantum-panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .neural-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .neural-title {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+        .neural-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .neural-form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .neural-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--neon-cyan);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .neural-input-container {
+            position: relative;
+        }
+        .neural-input {
+            width: 100%;
+            height: 50px;
+            background: var(--bg-input);
+            border: var(--border-neon);
+            border-radius: 12px;
+            padding: 0 16px 0 50px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            font-family: 'Exo 2', sans-serif;
+        }
+        .neural-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            background: rgba(0, 230, 118, 0.08);
+            box-shadow: var(--glow-green);
+        }
+        .neural-input::placeholder {
+            color: var(--text-muted);
+        }
+        .neural-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-cyan);
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+        .neural-input:focus + .neural-icon {
+            color: var(--neon-green);
+        }
+        .input-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .neural-btn {
+            width: 100%;
+            height: 50px;
+            border: var(--border-neon);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            margin-bottom: 1rem;
+            font-family: 'Exo 2', sans-serif;
+        }
+        .neural-btn:hover {
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+        .btn-primary-neural {
+            background: linear-gradient(45deg, var(--neon-cyan), #2196f3);
+            border-color: var(--neon-cyan);
+            color: #000;
+            font-weight: 700;
+        }
+        .btn-success-neural {
+            background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+            border-color: var(--neon-green);
+            color: #000;
+        }
+
+        .neural-divider {
+            display: flex;
+            align-items: center;
+            margin: 1.2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .neural-divider::before, .neural-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0.5;
+        }
+
+        .neural-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .neural-loading {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-void);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease-out;
+        }
+        .neural-loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .quantum-spinner {
+            width: 50px; height: 50px;
+            border: 2px solid transparent;
+            border-top: 2px solid var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text {
+            font-family: 'Orbitron', monospace;
+            color: var(--neon-cyan);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .quantum-panel { padding: 2rem 1.5rem; }
+            .neural-title { font-size: 1.6rem; }
+            .neural-interface { padding: 0.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="neural-loading" id="neuralLoading">
+        <div class="quantum-spinner"></div>
+        <div class="loading-text">Initializing Login</div>
+    </div>
+
+    <div class="cyber-background"></div>
+    <div class="neural-grid"></div>
+    <div class="hologram-lines"></div>
+    <div class="data-particles" id="dataParticles"></div>
+
+    <div class="neural-interface">
+        <div class="quantum-panel">
+            
+            <div class="neural-header">
+                <h1 class="neural-title" id="neuralTitle">bazarbariservice</h1>
+                <p class="neural-subtitle">Secure Login Interface</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="neural-form-group">
+                    <label class="neural-label" for="email">Email or Phone Number</label>
+                    <div class="neural-input-container">
+                        <input class="neural-input" type="text" id="email" placeholder="Enter email or phone number" required>
+                        <i class="fas fa-user neural-icon"></i>
+                    </div>
+                </div>
+
+                <div class="neural-form-group">
+                    <label class="neural-label" for="password">Password</label>
+                    <div class="neural-input-container">
+                        <input class="neural-input" type="password" id="password" placeholder="Enter password" required>
+                        <i class="fas fa-lock neural-icon"></i>
+                    </div>
+                </div>
+
+                <button class="neural-btn btn-primary-neural" type="submit" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </button>
+
+                <div class="neural-divider"></div>
+
+                <a class="neural-btn btn-success-neural" href="https://bazarbariservice.net/register_user.php?register_id=a5755b4098102">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Create Account</span>
+                </a>
+
+                <div class="neural-footer">
+                    <p>© 2026 bazarbariservice • Neural Core</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+    class NeuralInterface {
+        constructor() {
+            this.isMobile = window.innerWidth <= 768;
+            this.init();
+        }
+
+        init() {
+            if (!this.isMobile) this.createParticles();
+            this.handleLoading();
+            this.initInteractions();
+            
+            const title = document.getElementById('neuralTitle');
+            const text = title.textContent;
+            title.textContent = '';
+            let i = 0;
+            const typeWriter = () => {
+                if (i < text.length) {
+                    title.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                }
+            };
+            setTimeout(typeWriter, 1000);
+        }
+
+        createParticles() {
+            const container = document.getElementById('dataParticles');
+            const colors = ['#00d4ff', '#e91e63', '#00e676'];
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.boxShadow = `0 0 4px ${particle.style.background}`;
+                container.appendChild(particle);
+            }
+        }
+
+        handleLoading() {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    document.getElementById('neuralLoading').classList.add('hidden');
+                }, 1000);
+            });
+        }
+
+        initInteractions() {
+            document.querySelectorAll('.neural-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const ripple = document.createElement('div');
+                    const rect = btn.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    ripple.style.cssText = `
+                        position: absolute; width: ${size}px; height: ${size}px;
+                        left: ${e.clientX - rect.left - size/2}px;
+                        top: ${e.clientY - rect.top - size/2}px;
+                        background: rgba(255,255,255,0.3); border-radius: 50%;
+                        transform: scale(0); animation: ripple 0.6s linear;
+                    `;
+                    btn.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            document.getElementById('loginBtn').addEventListener('click', function(e){
+                e.preventDefault();
+
+                var email = document.getElementById("email").value.trim();
+                var password = document.getElementById("password").value.trim();
+
+                if(email === "" || password === ""){
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Input Missing',
+                        text: 'Please enter email & password.',
+                        background: '#1a1a2e',
+                        color: '#fff',
+                        confirmButtonColor: '#00d4ff'
+                    });
+                    return;
+                }
+
+                const loadingScreen = document.getElementById('neuralLoading');
+                const loadingText = document.querySelector('.loading-text');
+                loadingText.textContent = "Authenticating...";
+                loadingScreen.classList.remove('hidden');
+
+                var xhr = new XMLHttpRequest();
+                xhr.open("POST","pages/login.php",true);
+                xhr.setRequestHeader("Content-Type","application/x-www-form-urlencoded");
+
+                xhr.onreadystatechange = function(){
+                    if(xhr.readyState === 4 && xhr.status === 200){
+                        loadingScreen.classList.add('hidden');
+                        
+                        try{
+                            var res = JSON.parse(xhr.responseText);
+
+                            if(res.status === "success"){
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Access Granted',
+                                    background: '#1a1a2e',
+                                    color: '#fff',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                }).then(()=>{
+                                    window.location.href = "uses_summary.php";
+                                });
+
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Access Denied',
+                                    text: res.message || "Wrong Email or Password.",
+                                    background: '#1a1a2e',
+                                    color: '#fff',
+                                    confirmButtonColor: '#e91e63'
+                                });
+                            }
+
+                        } catch(e){
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'System Error',
+                                text: 'Server response error!',
+                                background: '#1a1a2e',
+                                color: '#fff'
+                            });
+                        }
+                    }
+                };
+
+                xhr.send("email="+encodeURIComponent(email)+"&password="+encodeURIComponent(password));
+            });
+        }
+    }
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes ripple { to { transform: scale(2); opacity: 0; } }`;
+    document.head.appendChild(style);
+
+    document.addEventListener('DOMContentLoaded', () => new NeuralInterface());
+    </script>
+</body>
+</html>
